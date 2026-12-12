@@ -53,3 +53,9 @@
 | `npm run package` | 生成可安装的 VSIX |
 
 编辑器测试优先使用 `VSCODE_EXECUTABLE_PATH` 或 macOS 默认安装位置，否则测试工具下载 VS Code。测试不使用真实 GitHub 账号。
+
+## 许可证
+
+Daymark 采用 [MIT License](./LICENSE)。
+
+Copyright (c) 2026 seajoyhill

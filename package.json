@@ -5,6 +5,7 @@
   "description": "用月历打开和记录 Markdown 日记，可选择本地文件夹或 GitHub Gist。",
   "version": "0.2.1",
   "publisher": "sjh",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.100.0"
   },

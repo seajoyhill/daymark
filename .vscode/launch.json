@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [{
+    "name": "运行 Daymark",
+    "type": "extensionHost",
+    "request": "launch",
+    "args": [
+      "--extensionDevelopmentPath=${workspaceFolder}",
+      "--disable-extensions"
+    ],
+    "outFiles": ["${workspaceFolder}/out/**/*.js"],
+    "preLaunchTask": "npm: compile"
+  }]
+}

@@ -1,0 +1,145 @@
+{
+  "name": "daymark",
+  "displayName": "Daymark",
+  "icon": "media/daymark.png",
+  "description": "用月历打开和记录 Markdown 日记，可选择本地文件夹或 GitHub Gist。",
+  "version": "0.2.1",
+  "publisher": "sjh",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onFileSystem:daymark-gist"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "daymarkSidebar",
+          "title": "Daymark",
+          "icon": "media/daymark.svg"
+        }
+      ]
+    },
+    "views": {
+      "daymarkSidebar": [
+        {
+          "id": "daymark.month",
+          "name": "日记",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "daymark.openToday",
+        "title": "打开今日日记",
+        "category": "Daymark",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "daymark.openDate",
+        "title": "按日期打开日记",
+        "category": "Daymark"
+      },
+      {
+        "command": "daymark.storage",
+        "title": "切换日记存储位置",
+        "category": "Daymark"
+      },
+      {
+        "command": "daymark.folder",
+        "title": "选择本地日记文件夹",
+        "category": "Daymark"
+      },
+      {
+        "command": "daymark.refresh",
+        "title": "刷新日历",
+        "category": "Daymark",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "daymark.refresh",
+          "when": "view == daymark.month",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Daymark",
+      "properties": {
+        "daymark.localFolder": {
+          "type": "string",
+          "default": "~/Daily-Notes",
+          "scope": "application",
+          "description": "日记目录的绝对路径，支持 ~/。可用“选择本地日记文件夹”命令设置。",
+          "ignoreSync": true
+        },
+        "daymark.template": {
+          "type": "string",
+          "default": "# {{date}}\n\n",
+          "scope": "application",
+          "editPresentation": "multilineText",
+          "description": "新日记的 Markdown 模板，支持 {{date}} 和 {{weekday}}。"
+        },
+        "daymark.weekStart": {
+          "type": "number",
+          "enum": [
+            1,
+            0
+          ],
+          "enumDescriptions": [
+            "周一",
+            "周日"
+          ],
+          "default": 1,
+          "description": "每周的第一天。"
+        },
+        "daymark.wordsPerDot": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 250,
+          "description": "每个圆点对应的字数，最多五个。设为 0 仅标记日记是否存在。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . --watch",
+    "test": "npm run compile && node --test test/*.test.cjs",
+    "test:editor": "npm run compile && node test/run-editor.cjs",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/vscode": "1.100.0",
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.1.1",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.12"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seajoyhill/daymark.git"
+  },
+  "homepage": "https://github.com/seajoyhill/daymark#readme",
+  "bugs": {
+    "url": "https://github.com/seajoyhill/daymark/issues"
+  }
+}
